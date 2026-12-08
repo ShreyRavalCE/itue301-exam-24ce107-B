@@ -88,12 +88,12 @@ MediSlot reaches **Level 2** of the Richardson Maturity Model because it exposes
 
 | Request # | Cache MISS (`X-Cache: MISS`) | Cache HIT (`X-Cache: HIT`) |
 |---|---|---|
-| 1 | `__ ms` | `__ ms` |
-| 2 | `__ ms` | `__ ms` |
-| 3 | `__ ms` | `__ ms` |
-| **Average** | **`__ ms`** | **`__ ms`** |
+| 1 | `50.34 ms` | `3.55 ms` |
+| 2 | `46.23 ms` | `4.21 ms` |
+| 3 | `63.67 ms` | `18.03 ms` |
+| **Average** | **`53.41 ms`** | **`8.60 ms`** |
 
-Serving `GET /api/v1/doctors` from in-memory `node-cache` eliminates the MongoDB query round-trip on repeated reads, reducing response latency on cache hits compared to cache misses.
+Serving `GET /api/v1/doctors` from in-memory `node-cache` eliminates the MongoDB query round-trip on repeated reads, reducing average response time from `53.41 ms` on cache misses to `8.60 ms` on cache hits.
 
 ---
 
