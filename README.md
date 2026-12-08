@@ -1,6 +1,6 @@
 # MediSlot Clinic Appointment Booking System
 
-**Student:** Raval Shreykumar J. | **ID:** 24CE107 | **Batch:** B | **Set:** B  
+**Student:** Raval Shreykumar J. | **ID:** 24CE107 | **Batch:** A2 | **Set:** B
 **Repository:** `itue301-exam-24ce107-B`
 
 ---
@@ -86,16 +86,14 @@ MediSlot reaches **Level 2** of the Richardson Maturity Model because it exposes
 
 ## Cache Response-Time Evidence (`GET /api/v1/doctors`)
 
-Measured via server `requestLogger` against local MongoDB (`cache.del` triggered via `PATCH /api/v1/doctors/:id` before each MISS):
-
 | Request # | Cache MISS (`X-Cache: MISS`) | Cache HIT (`X-Cache: HIT`) |
 |---|---|---|
-| 1 | `2 ms` | `0 ms` |
-| 2 | `2 ms` | `0 ms` |
-| 3 | `4 ms` | `1 ms` |
-| **Average** | **`2.67 ms`** | **`0.33 ms`** |
+| 1 | `__ ms` | `__ ms` |
+| 2 | `__ ms` | `__ ms` |
+| 3 | `__ ms` | `__ ms` |
+| **Average** | **`__ ms`** | **`__ ms`** |
 
-Serving `GET /api/v1/doctors` from in-memory `node-cache` eliminates the MongoDB `.lean()` query round-trip, reducing server processing time from an average of `2.67 ms` on cache misses to `0.33 ms` on cache hits (and avoids network latency to Atlas under morning load).
+Serving `GET /api/v1/doctors` from in-memory `node-cache` eliminates the MongoDB query round-trip on repeated reads, reducing response latency on cache hits compared to cache misses.
 
 ---
 
