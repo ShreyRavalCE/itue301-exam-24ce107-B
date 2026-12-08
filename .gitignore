@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.pdf
+VIVA_NOTES.md
+report-screens/
+MASTER_PROMPT*.md
